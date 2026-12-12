@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجي كورة — بكل وضوح</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg2:#111a33;
+    --card:#161f3a;
+    --card2:#1b2547;
+    --line:#26325a;
+    --txt:#eef2ff;
+    --muted:#9aa6c7;
+    --green:#2bd67b;
+    --red:#ff6b6b;
+    --blue:#5b9dff;
+    --accent:#7c5cff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:18px 12px 40px;
+    background:radial-gradient(120% 80% at 50% 0%, #1a2450 0%, var(--bg) 60%);
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    color:var(--txt);
+  }
+  .phone{
+    width:100%;
+    max-width:420px;
+    background:linear-gradient(180deg,var(--bg2),var(--bg));
+    border:1px solid var(--line);
+    border-radius:28px;
+    padding:16px 16px 26px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+
+  /* ===== Banner ===== */
+  .banner{
+    position:relative;
+    overflow:hidden;
+    border-radius:22px;
+    padding:22px 18px;
+    margin-bottom:14px;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba(124,92,255,.55), transparent 55%),
+      radial-gradient(120% 140% at 100% 100%, rgba(43,214,123,.40), transparent 55%),
+      linear-gradient(135deg,#1d2a5a,#141d3d);
+    border:1px solid rgba(124,92,255,.35);
+    box-shadow:0 12px 30px rgba(35,25,90,.45);
+  }
+  .banner::before{
+    content:"";
+    position:absolute;
+    inset:-60px -40px auto auto;
+    width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(91,157,255,.40),transparent 65%);
+    pointer-events:none;
+  }
+  .banner .eyebrow{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:.6px;
+    color:#c9d4ff;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.14);
+    padding:4px 10px;
+    border-radius:999px;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .banner h1{
+    margin:0;
+    font-size:25px;
+    line-height:1.5;
+    font-weight:800;
+    color:#fff;
+    position:relative;
+  }
+  .banner h1 em{
+    display:block;
+    font-style:normal;
+    background:linear-gradient(90deg,var(--green),var(--blue));
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .banner .spark{
+    position:absolute;
+    inset-inline-end:16px;
+    top:16px;
+    font-size:20px;
+    opacity:.9;
+  }
+
+  .date{
+    text-align:center;
+    font-size:11px;
+    color:var(--muted);
+    margin:0 0 18px;
+  }
+
+  /* ===== Section label ===== */
+  .label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:20px 2px 12px;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.2px;
+  }
+  .label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,var(--line),transparent);
+  }
+  .label strong{ color:#c9d4ff; font-weight:700; font-size:12px; }
+
+  /* ===== Feature cards ===== */
+  .feature{
+    position:relative;
+    display:flex;
+    gap:13px;
+    align-items:flex-start;
+    padding:16px 15px 15px;
+    margin-bottom:12px;
+    border-radius:18px;
+    background:
+      radial-gradient(120% 160% at 100% 0%, rgba(124,92,255,.22), transparent 60%),
+      linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid rgba(124,92,255,.30);
+    box-shadow:0 8px 24px rgba(30,20,80,.35);
+  }
+  .feature::before{
+    content:"";
+    position:absolute;
+    inset-inline-start:0; top:0; bottom:0;
+    width:3px;
+    background:linear-gradient(180deg,var(--accent),var(--blue),var(--green));
+    border-start-start-radius:18px;
+    border-end-start-radius:18px;
+  }
+  .ficon{
+    width:46px;height:46px;flex-shrink:0;
+    border-radius:14px;
+    display:grid;place-items:center;
+    font-size:21px;
+    background:linear-gradient(135deg, rgba(124,92,255,.35), rgba(91,157,255,.20));
+    border:1px solid rgba(124,92,255,.35);
+  }
+  .fbody{ flex:1; min-width:0; }
+  .ftop{ display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .ftitle{ font-size:14.5px; font-weight:800; line-height:1.5; }
+  .new{
+    font-size:10px;
+    font-weight:700;
+    color:#0b1020;
+    background:linear-gradient(135deg,var(--green),#8ef0b8);
+    padding:2px 8px;
+    border-radius:999px;
+    flex-shrink:0;
+  }
+  .fdesc{ font-size:12.5px; line-height:1.75; color:#c3cdf0; }
+
+  /* ===== Legal cards ===== */
+  .card{
+    border-radius:20px;
+    padding:16px 16px 12px;
+    margin-bottom:14px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    position:relative;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";
+    position:absolute; inset-inline-start:0; top:0; bottom:0;
+    width:4px;
+  }
+  .card.ok::after{background:var(--green);}
+  .card.no::after{background:var(--red);}
+  .card.info::after{background:var(--blue);}
+
+  .head{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .badge{
+    width:38px;height:38px;border-radius:12px;
+    display:grid;place-items:center;font-size:19px;
+    flex-shrink:0;
+  }
+  .ok .badge{background:rgba(43,214,123,.14); color:var(--green);}
+  .no .badge{background:rgba(255,107,107,.14); color:var(--red);}
+  .info .badge{background:rgba(91,157,255,.14); color:var(--blue);}
+
+  .head h2{ margin:0; font-size:16px; font-weight:700; }
+  .head span{ display:block; font-size:11px; color:var(--muted); margin-top:2px; font-weight:400;}
+
+  ul{ list-style:none; margin:0; padding:0; }
+  li{
+    display:flex; gap:8px; align-items:flex-start;
+    font-size:13.5px; line-height:1.7;
+    padding:5px 0; color:#dfe6ff;
+  }
+  li::before{
+    content:"•";
+    color:var(--muted);
+    line-height:1.5;
+    font-size:14px;
+  }
+
+  .footer{
+    margin-top:6px;
+    border-radius:20px;
+    padding:16px;
+    background:linear-gradient(135deg, rgba(124,92,255,.18), rgba(43,214,123,.10));
+    border:1px solid var(--line);
+    text-align:center;
+  }
+  .footer .line{ font-size:14px; font-weight:700; margin-bottom:12px; line-height:1.6;}
+  .btn{
+    display:inline-block;
+    margin:4px 4px 0;
+    padding:10px 16px;
+    border-radius:12px;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+  }
+  .btn.primary{ background:linear-gradient(135deg,var(--accent),var(--blue)); color:#fff;}
+  .btn.ghost{ background:transparent; color:var(--txt); border:1px solid var(--line);}
+
+  .fullterms{
+    display:block;
+    text-align:center;
+    font-size:11px;
+    color:var(--muted);
+    text-decoration:underline;
+    margin-top:14px;
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+
+    <!-- ===== Banner ===== -->
+    <header class="banner">
+      <span class="spark">⚡</span>
+      <span class="eyebrow">بكل وضوح</span>
+      <h1>توقعات أقل<em>إدارة أذكى</em></h1>
+    </header>
+
+    <p class="date">آخر تحديث: 12 ديسمبر 2026</p>
+
+    <!-- ===== Features ===== -->
+    <div class="label"><strong>مميزات التطبيق</strong></div>
+
+    <div class="feature">
+      <div class="ficon">👥</div>
+      <div class="fbody">
+        <div class="ftop">
+          <div class="ftitle">كل حساباتك في شاشة واحدة</div>
+          <span class="new">جديد</span>
+        </div>
+        <div class="fdesc">
+          ضيف أكثر من حساب فانتازي، وتابعهم كلهم جنب بعض من غير ما
+          تتنقل بين حساباتك كل مرة.
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="ficon">🗓️</div>
+      <div class="fbody">
+        <div class="ftop">
+          <div class="ftitle">مسوّدة فريقك للجولات الجاية</div>
+          <span class="new">جديد</span>
+        </div>
+        <div class="fdesc">
+          جرّب انتقالاتك وتغييراتك قبل ما تنفذها، وارتّب خطة الجولات
+          القادمة بهدوء ووضوح.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Legal ===== -->
+    <div class="label"><strong>الشروط باختصار</strong></div>
+
+    <div class="card ok">
+      <div class="head">
+        <div class="badge">✅</div>
+        <div>
+          <h2>إحنا بنعمل إيه</h2>
+          <span>الجزء المفيد</span>
+        </div>
+      </div>
+      <ul>
+        <li>بنعرضلك بيانات الفانتازي في شكل أوضح.</li>
+        <li>بنحللها معاك قبل ما تاخد قرار.</li>
+        <li>بنجيب الداتا من مصادر مرتبطة بالفانتازي.</li>
+      </ul>
+    </div>
+
+    <div class="card no">
+      <div class="head">
+        <div class="badge">🚫</div>
+        <div>
+          <h2>إحنا مش بنعمله</h2>
+          <span>مش بنلمس حسابك</span>
+        </div>
+      </div>
+      <ul>
+        <li>مفيش تعديل ولا انتقالات ولا تغيير في فريقك.</li>
+        <li>مفيش بيع أو مشاركة لبياناتك مع حد.</li>
+        <li>مفيش وعود بنقاط أو نتائج.</li>
+        <li>مفيش أي صلة رسمية بـ Fantasy Premier League أو الدوري الإنجليزي.</li>
+      </ul>
+    </div>
+
+    <div class="card info">
+      <div class="head">
+        <div class="badge">ℹ️</div>
+        <div>
+          <h2>محتاج تعرف</h2>
+          <span>اللي بينك وبين التطبيق</span>
+        </div>
+      </div>
+      <ul>
+        <li>بياناتك محفوظة على جهازك، وأي مزامنة مستقبلية باختيارك.</li>
+        <li>الداتا ممكن تتأخر أو تختلف عن الموقع الرسمي، راجعه قبل القرارات المهمة.</li>
+        <li>أسماء الأندية والشعارات ملك أصحابها، للتعريف فقط.</li>
+        <li>استخدام شخصي معتاد، ومفيش إعادة نشر للمحتوى.</li>
+      </ul>
+    </div>
+
+    <div class="footer">
+      <div class="line">في الآخر: القرار قرارك، وإحنا هنا نساعدك تفكر.</div>
+      <a class="btn primary" href="mailto:you@example.com">كلّمنا</a>
+      <a class="btn ghost" href="https://fantasy.premierleague.com" target="_blank" rel="noopener">الموقع الرسمي</a>
+    </div>
+
+    <a class="fullterms" href="#">الشروط الكاملة</a>
+
+  </div>
+</body>
+</html>
